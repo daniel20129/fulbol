@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tienda de Fútbol</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f0f0f0;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    .producto {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .imagenes {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .imagenes img {
+      width: 150px;
+      border-radius: 8px;
+    }
+    label, select, input {
+      margin-top: 10px;
+      display: block;
+    }
+    .total {
+      font-weight: bold;
+      color: green;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⚽ Tienda de Productos de Fútbol</h1>
+
+  <!-- Producto 1 -->
+  <div class="producto">
+    <h2>Balón de Fútbol Adidas</h2>
+    <div class="imagenes">
+      <img src="bal.jpg" alt="Balón de fútbol 1">
+      <img src="cham.jpg" alt="Balón de fútbol 2">
+    </div>
+    <p>Precio: $30.00</p>
+    <label for="cantidad1">Cantidad:</label>
+    <input type="number" id="cantidad1" value="1" min="1" onchange="calcularTotal(1)">
+    <p class="total" id="total1">$30.00</p>
+  </div>
+
+  <!-- Producto 2 -->
+  <div class="producto">
+    <h2>Botas Nike Mercurial</h2>
+    <div class="imagenes">
+      <img src="im1.jpg" alt="Botas Nike 1">
+      <img src="img2.jpg" alt="Botas Nike 2">
+    </div>
+    <p>Precio: $120.00</p>
+    <label for="cantidad2">Cantidad:</label>
+    <input type="number" id="cantidad2" value="1" min="1" onchange="calcularTotal(2)">
+    <p class="total" id="total2">$120.00</p>
+  </div>
+
+  <script>
+    const precios = {
+      1: 30.00,  // Precio del balón
+      2: 120.00  // Precio de las botas
+    };
+
+    function calcularTotal(productoId) {
+      const cantidad = document.getElementById('cantidad' + productoId).value;
+      const precioUnitario = precios[productoId];
+      const total = cantidad * precioUnitario;
+      document.getElementById('total' + productoId).innerText = '$' + total.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
